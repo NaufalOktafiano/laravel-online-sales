@@ -33,7 +33,9 @@ class CheckoutController extends Controller
                 ->get() 
                 ->keyBy('id'); 
  
-            $subtotal = 0;foreach ($requestedItems as $productId => $item) { 
+            $subtotal = 0; 
+ 
+            foreach ($requestedItems as $productId => $item) { 
                 $product = $products->get($productId); 
                 $quantity = (int) $item['quantity']; 
  
@@ -60,7 +62,7 @@ class CheckoutController extends Controller
                 'shipping_eta' => $shipping->eta, 
                 'subtotal' => $subtotal, 
                 'shipping_cost' => $shipping->cost, 
-                'grand_total' => $subtotal + (float) $shipping->cost,             
+                'grand_total' => $subtotal + (float) $shipping->cost, 
                 'status' => 'pending', 
                 'ordered_at' => now(), 
             ]); 
@@ -99,4 +101,4 @@ class CheckoutController extends Controller
             ->response() 
             ->setStatusCode(201); 
     } 
-} 
+}
